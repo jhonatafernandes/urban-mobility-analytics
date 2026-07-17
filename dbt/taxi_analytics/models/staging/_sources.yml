@@ -1,0 +1,17 @@
+version: 2
+
+# Fontes de dados que o dbt lê (não são criadas por ele).
+sources:
+  - name: silver
+    description: "Camada silver — corridas tratadas pelo job PySpark."
+    schema: silver
+    tables:
+      - name: trips
+        description: "Corridas com regras de qualidade e colunas de negócio aplicadas."
+
+  - name: bronze
+    description: "Camada bronze — referências manuais."
+    schema: bronze
+    tables:
+      - name: payment_type
+        description: "Referência de tipos de pagamento (dicionário TLC)."

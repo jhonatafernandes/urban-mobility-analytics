@@ -1,0 +1,21 @@
+# Dependências Python do projeto (para venv local de desenvolvimento).
+# O Airflow roda em container (docker-compose), não é instalado aqui.
+
+# --- Ingestão / Bronze ---
+requests>=2.31
+pyarrow>=15.0
+pandas>=2.2
+python-dotenv>=1.0
+
+# --- Transformação Silver ---
+pyspark==3.5.1
+
+# --- Conexão Postgres (controle de ingestão / utilitários) ---
+psycopg2-binary>=2.9
+
+# --- Modelagem Gold ---
+dbt-core>=1.8,<1.9
+dbt-postgres>=1.8,<1.9
+
+# --- Testes ---
+pytest>=8.0

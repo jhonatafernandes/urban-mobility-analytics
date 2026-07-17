@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Java é necessário para o PySpark (testes das regras de qualidade)
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "11"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependências de teste
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pyspark==3.5.1 requests pyarrow psycopg2-binary python-dotenv
+
+      - name: Rodar pytest (config, ingestão, regras de qualidade)
+        run: pytest
+
+      - name: Instalar dbt
+        run: pip install "dbt-postgres>=1.9,<2"
+
+      - name: Validar projeto dbt (parse offline)
+        working-directory: dbt/taxi_analytics
+        run: dbt parse --profiles-dir .

@@ -1,0 +1,23 @@
+# Dependências do agente Agno (isoladas do projeto principal).
+# Instale no mesmo venv do projeto:
+#   .venv/Scripts/python -m pip install -r agent/requirements.txt
+
+# Framework de agentes + runtime AgentOS (linha estável 2.x, requer Python 3.12+)
+agno>=2.6,<3
+
+# SDK do provedor do modelo (OpenAI)
+openai>=1.50
+
+# Carregamento de variáveis do .env (agent/.env e .env da raiz)
+python-dotenv>=1.0
+
+# Driver Postgres (psycopg v3) usado pelo PostgresTools do Agno e pela conexão read-only
+psycopg[binary]>=3.1
+
+# ORM usado internamente pelo storage do Agno (SqliteDb — sessões/memória)
+sqlalchemy>=2.0
+
+# Servidor do AgentOS (FastAPI + Uvicorn); python-multipart p/ endpoints com form-data
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9

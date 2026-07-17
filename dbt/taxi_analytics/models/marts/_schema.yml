@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: dim_payment_type
+    description: "Dimensão de tipos de pagamento (dicionário TLC)."
+    columns:
+      - name: payment_type
+        description: "Código do tipo de pagamento (PK)."
+        tests: [unique, not_null]
+
+  - name: dim_vendor
+    description: "Dimensão de fornecedores (VendorID)."
+    columns:
+      - name: vendor_id
+        description: "Código do fornecedor (PK)."
+        tests: [unique, not_null]
+
+  - name: dim_rate_code
+    description: "Dimensão de código de tarifa (RatecodeID)."
+    columns:
+      - name: ratecode_id
+        description: "Código de tarifa (PK)."
+        tests: [unique, not_null]
+
+  - name: dim_date
+    description: "Dimensão de calendário derivada das datas de embarque."
+    columns:
+      - name: date_day
+        description: "Data (PK natural)."
+        tests: [unique, not_null]
+      - name: date_key
+        description: "Chave inteira YYYYMMDD."
+        tests: [unique, not_null]
+
+  - name: fact_trips
+    description: "Fato de corridas (grão = 1 corrida)."
+    columns:
+      - name: trip_key
+        description: "Chave surrogate (hash das colunas naturais da corrida)."
+        tests:
+          - not_null
+      - name: vendor_id
+        description: "FK para dim_vendor."
+        tests:
+          - relationships:
+              to: ref('dim_vendor')
+              field: vendor_id
+      - name: ratecode_id
+        description: "FK para dim_rate_code."
+        tests:
+          - relationships:
+              to: ref('dim_rate_code')
+              field: ratecode_id
+      - name: date_key
+        description: "FK para dim_date."
+        tests:
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      - name: payment_type
+        description: "FK para dim_payment_type."
+        # severity: warn — a base da TLC tem payment_type fora do dicionário
+        # (ex.: 0); queremos ser avisados, não falhar o pipeline.
+        tests:
+          - relationships:
+              to: ref('dim_payment_type')
+              field: payment_type
+              config:
+                severity: warn
+      - name: is_valid_revenue
+        description: "Corrida válida E pagamento válido — base do faturamento válido."
+        tests:
+          - not_null
+          - accepted_values:
+              values: [true, false]
+              quote: false

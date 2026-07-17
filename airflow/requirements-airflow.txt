@@ -1,0 +1,5 @@
+# Deps adicionais no ambiente PRINCIPAL do Airflow (só as leves da ingestão).
+# O dbt NÃO entra aqui: é instalado num virtualenv isolado (ver Dockerfile),
+# para não conflitar com as dependências do Airflow (jinja2/click/protobuf).
+# (psycopg2, requests e pyarrow já vêm na imagem oficial do Airflow.)
+python-dotenv>=1.0

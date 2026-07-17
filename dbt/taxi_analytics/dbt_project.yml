@@ -1,0 +1,26 @@
+name: 'taxi_analytics'
+version: '1.0.0'
+config-version: 2
+
+# Perfil de conexão (definido em profiles.yml)
+profile: 'taxi_analytics'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Materializações por camada:
+#   staging -> view  (transformação leve sobre a silver, sem duplicar dados)
+#   marts   -> table (dimensões e fato materializados para consumo analítico)
+models:
+  taxi_analytics:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

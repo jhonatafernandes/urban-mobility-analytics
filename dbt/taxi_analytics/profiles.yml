@@ -1,0 +1,16 @@
+# Perfil de conexão do dbt com o Data Warehouse (Postgres).
+# As credenciais vêm de variáveis de ambiente (mesmas do .env), com defaults
+# para rodar localmente. Assim o MESMO profile funciona local e no Airflow
+# (basta POSTGRES_DW_HOST=postgres-dw dentro do container).
+taxi_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_DW_HOST', 'localhost') }}"
+      port: 5432
+      user: "{{ env_var('POSTGRES_DW_USER', 'taxi') }}"
+      password: "{{ env_var('POSTGRES_DW_PASSWORD', 'taxi') }}"
+      dbname: "{{ env_var('POSTGRES_DW_DB', 'taxi_dw') }}"
+      schema: gold          # todos os modelos são materializados no schema gold
+      threads: 4

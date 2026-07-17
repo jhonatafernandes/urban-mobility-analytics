@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: mv_indicadores_mensais
+    description: >
+      Materialized view de indicadores por fornecedor e competência (yyyymm):
+      total de corridas, valor total válido, ticket médio e distância média.
+    columns:
+      - name: vendor_id
+        description: "Fornecedor (VendorID)."
+      - name: year_month
+        description: "Competência no formato yyyymm (data de embarque)."
+      - name: total_corridas
+        description: "Total de corridas no mês (todas)."
+      - name: valor_total_valido
+        description: "Soma do total_amount das corridas com receita válida."
+      - name: ticket_medio
+        description: "Valor válido médio por corrida válida."
+      - name: distancia_media
+        description: "Distância média das corridas válidas (milhas)."
